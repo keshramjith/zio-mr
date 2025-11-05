@@ -6,17 +6,17 @@ import java.io.FileInputStream
 object MapReduce extends ZIOAppDefault:
   def run = 
     for {
-      count <- lines("awdwd")
-      _ <- zio.Console.printLine(count)
+      firstLine <- lines("pg-being_ernest.txt")
+      _ <- zio.Console.printLine(firstLine)
     } yield()
 
-  def lines(file: String): Task[Long] = ZIO.attempt {
-    def countLines(br: BufferedReader): Long = br.lines().count()
+  def lines(file: String): Task[String] = ZIO.attempt {
+    def getLines(br: BufferedReader): String  = br.readLine()
     val bufferedReader = new BufferedReader(
-      new InputStreamReader(new FileInputStream("./txtfiles/pg-being_ernest.txt")),
+      new InputStreamReader(new FileInputStream(s"./txtfiles/$file")),
       2048
       )
-    try countLines(bufferedReader)
+    try getLines(bufferedReader)
     finally bufferedReader.close()
   }
 
